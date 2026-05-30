@@ -449,7 +449,7 @@ function updateAccountUI() {
     return;
   }
   els.authEntryBtn.textContent = compact ? '登录' : '登录 / 注册';
-  els.authEntryBtn.title = accountRequired ? '登录客户账号' : '账号系统准备中';
+  els.authEntryBtn.title = '登录或注册客户账号';
 }
 
 function displayAccountName(user) {
@@ -956,54 +956,11 @@ function showRechargeDialog() {
 }
 
 function showAuthNotice() {
-  if (accountRequired && !currentUser) {
+  if (!currentUser) {
     location.href = 'login.html?tab=register';
     return;
   }
-  if (accountRequired && currentUser) {
-    showRechargeDialog();
-    return;
-  }
-  let modal = $('#authNotice');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'authNotice';
-    modal.className = 'access-gate';
-    modal.hidden = true;
-    modal.innerHTML = `
-      <div class="access-card" role="dialog" aria-modal="true" aria-label="登录注册">
-        <div class="tag mb-4">◆ 登录 / 注册</div>
-        <h2 class="font-cn font-black text-2xl leading-tight">账号入口准备中</h2>
-        <p class="text-stone-500 leading-7 mt-3">1.0 公测期账号由管理员开通。当前页面可先直接体验生成，后续会接入注册、登录、充值和资源隔离。</p>
-        <div class="flex gap-3 mt-5">
-          <button class="btn-primary flex-1 px-5 py-3 rounded-full text-sm" type="button" data-auth-start>开始体验</button>
-          <button class="btn-ghost flex-1 px-5 py-3 rounded-full text-sm" type="button" data-auth-close>知道了</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-    modal.querySelector('[data-auth-close]').addEventListener('click', () => {
-      modal.hidden = true;
-    });
-    modal.querySelector('[data-auth-start]').addEventListener('click', () => {
-      modal.hidden = true;
-      window.location.hash = 'demo';
-      showPage('demo');
-    });
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) modal.hidden = true;
-    });
-  }
-  const title = modal.querySelector('h2');
-  const text = modal.querySelector('p');
-  if (accountRequired && currentUser) {
-    title.textContent = `${displayAccountName(currentUser)} · 可用 ${currentUser.points ?? 0} 灵感值`;
-    text.textContent = `灵感值可用于生成婚礼成品图、小红书文案和完整 4K 视频；生成失败自动返还。`;
-  } else {
-    title.textContent = '账号入口准备中';
-    text.textContent = '1.0 公测期账号由管理员开通。当前页面可先直接体验生成，后续会接入注册、登录、充值和资源隔离。';
-  }
-  modal.hidden = false;
+  showRechargeDialog();
 }
 
 async function initAccessGate() {
