@@ -9,6 +9,8 @@
   window.WEDSCENE_CONFIG = config;
   window.WEDSCENE_API_BASE = activeApiBase;
 
+  if (typeof window.fetch !== 'function') return;
+
   const originalFetch = window.fetch.bind(window);
   window.fetch = function patchedWedSceneFetch(input, init) {
     const options = init ? { ...init } : {};
