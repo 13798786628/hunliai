@@ -3,8 +3,14 @@
     apiBaseUrl: 'https://29591d.r36.cpolar.top',
   };
   const apiBase = String(config.apiBaseUrl || '').replace(/\/+$/, '');
-  const isStaticHost = /(^|\.)github\.io$/i.test(location.hostname);
-  const activeApiBase = isStaticHost ? apiBase : '';
+  let apiOrigin = '';
+  try {
+    apiOrigin = apiBase ? new URL(apiBase).origin : '';
+  } catch {
+    apiOrigin = '';
+  }
+  const isLocalHost = /^(localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|::1)$/i.test(location.hostname);
+  const activeApiBase = apiBase && !isLocalHost && location.origin !== apiOrigin ? apiBase : '';
 
   window.WEDSCENE_CONFIG = config;
   window.WEDSCENE_API_BASE = activeApiBase;

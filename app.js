@@ -979,6 +979,9 @@ async function initAccessGate() {
     accessGranted = !data.required || !!data.ok;
     updateAccountUI();
     if (!accessGranted) {
+      if (accountRequired && !currentUser) {
+        return false;
+      }
       showAccessGate();
       return false;
     }
